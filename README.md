@@ -18,7 +18,7 @@ Any adversary can be moved to any tier from 1 to 4, using the benchmarks for its
 
 - HP, Stress, Difficulty and damage thresholds are recalculated.
 - Attack modifiers and damage formulas are scaled.
-- Experience values go up or down with the tier difference.
+- Experience values go up or down by 1 for each tier of difference. You can turn this off in the settings.
 - The features available for the target tier and type are listed, and you tick the ones to add. Nothing is added on its own.
 - Any value in the preview (HP, damage and so on) can be edited by hand before you apply.
 - With several tokens selected on the canvas, all of them are updated at once.
@@ -36,9 +36,10 @@ Any adversary can be moved to any tier from 1 to 4, using the benchmarks for its
 
 <p align="center"><img width="1400" src="docs/view-encounterbuilder.webp" alt="The Encounter Builder with a list of adversaries and the Battle Point budget"></p>
 
-- Search world actors and the system compendiums, filtered by tier and type.
+- Search your world's actors, the system compendium and any other adversary compendium you add, filtered by tier and type.
 - The Battle Point budget is calculated from the party size and tier, and the window shows the current cost against it.
 - Adversaries with Summoner, Spotlighter, Momentum, Terrifying or Relentless features are detected, and their combination changes the difficulty estimate.
+- The Fear Budget, the amount of Fear you plan to spend, also moves the estimate up or down.
 - The estimate updates as you build: Very Easy, Easy, Balanced, Challenging, Hard, Deadly or Out of Tier.
 - Damage boosts can be applied to individual units, and the difficulty can be adjusted by hand with Easier or Harder.
 - When the list is ready, place the tokens on the scene (hidden by default) or put the actors in a folder.
@@ -98,6 +99,18 @@ AM.DiceProbability();
 AM.BuildStatsSnapshot();
 ```
 
+## Settings
+
+In **Configure Settings**, under the module's name:
+
+| Setting | What it does |
+| :--- | :--- |
+| **Log Changes to Chat** | Whispers the changes to the GM every time an adversary is updated. On by default. |
+| **Auto-Update Experiences** | Raises or lowers experiences by 1 for each tier of difference. On by default. |
+| **Show New Features Panel** | Lists the features available for the target tier and type in the preview. On by default. |
+| **Compendium Import Folder** | Name of the folder that receives adversaries imported from compendiums. |
+| **Encounter Folder Name** | Name of the folder that receives the encounters you build. |
+
 ## Instructions
 
 - [How to Import Features from an Adversary Compendium](https://github.com/brunocalado/daggerheart-advmanager/wiki/How-to-Import-Features-from-an-Adversary-Compendium).
@@ -112,7 +125,7 @@ The module ships in English. To translate it, open an [issue](https://github.com
 
 ## Installation
 
-Install via the Foundry VTT Module browser or use this manifest link:
+It needs Foundry VTT v14 and the Daggerheart system 2.14.1 or later. Install via the Foundry VTT Module browser or use this manifest link:
 
 ```js
 https://github.com/brunocalado/daggerheart-advmanager/releases/latest/download/module.json
