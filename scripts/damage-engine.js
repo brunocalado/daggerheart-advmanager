@@ -808,6 +808,44 @@ export async function handleNewFeatures(actor, changeLog, featureUuids = null) {
     return { toCreate, toDelete };
 }
 
+/**
+ * Tags a feature can't work without: the pools it opens, and the ones its actions spend from.
+ * @param {Object} featureData - Feature creation data.
+ * @returns {string[]} Tag identifiers.
+ */
+function getRequiredTags(featureData) {
+    const { pools = [], actions = {} } = featureData.system;
+    const spent = Object.values(actions).flatMap(action => action.cost ?? []).filter(cost => cost.isTag);
+    return [...pools.map(pool => pool.tag), ...spent.map(cost => cost.key)];
+}
+
+/**
+ * Builds the tags the new features need and the actor lacks. The feature only names the tag: its
+ * label and its pool live on the actors that have it.
+ * @param {Actor} actor - The adversary receiving the features.
+ * @param {Object[]} features - Feature creation data.
+ * @returns {Promise<Object>} Entries for `system.tags`, empty when nothing is missing.
+ */
+async function buildMissingTags(actor, features) {
+    const missing = new Set(features.flatMap(getRequiredTags).filter(id => !actor.system.tags[id]));
+    if (missing.size === 0) return {};
+
+    // The system fills this cache only when an adversary or feature sheet is first opened.
+    const { tagManager } = game.system;
+    await tagManager.registerAllActorCategoryTags("adversary");
+    const known = tagManager.getCategory("adversary") ?? {};
+
+    // On update, the system copies this actor's pool to every adversary in the scene that shares
+    // the tag, so a new tag has to start from the value already in play instead of resetting it.
+    const scene = actor.token?.scene ?? actor.getActiveTokens()[0]?.scene;
+    const adversaries = scene?.tokens.map(token => token.actor).filter(a => a?.type === "adversary") ?? [];
+
+    return Object.fromEntries([...missing].map(id => [id, {
+        label: known[id]?.label ?? id,
+        pool: adversaries.find(a => a.system.tags[id])?.system.tags[id].pool ?? 0
+    }]));
+}
+
 // --- Actor Update ---
 
 /**
@@ -1091,6 +1129,8 @@ export async function updateSingleActor(actor, newTier, overrides = {}) {
 
     // 6. Add the features the user ticked in the preview
     const newFeatures = await handleNewFeatures(actor, featureLog, overrides.newFeatures);
+    const missingTags = await buildMissingTags(actor, newFeatures.toCreate);
+    if (!foundry.utils.isEmpty(missingTags)) updateData["system.tags"] = missingTags;
 
     await actor.update(updateData);
     if (itemsToUpdate.length > 0) await actor.updateEmbeddedDocuments("Item", itemsToUpdate);
