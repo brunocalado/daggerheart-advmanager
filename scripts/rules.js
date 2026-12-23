@@ -1098,6 +1098,18 @@ export const PC_BENCHMARKS = {
    }
 };
 
+/** Battle points per adversary type. Minions are absent: they are bought by the group. */
+export const BATTLE_POINT_COSTS = {
+    social: 1, support: 1,
+    horde: 2, ranged: 2, skulk: 2, standard: 2,
+    leader: 3,
+    bruiser: 4,
+    solo: 5
+};
+
+/** Cost of a type the rules don't list, such as a homebrew one. */
+export const DEFAULT_BATTLE_POINT_COST = 2;
+
 export const POWERFUL_FEATURES = {
    "summoner":[
       "Won't Stay Dead",

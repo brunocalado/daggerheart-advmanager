@@ -7,7 +7,7 @@ import {
     SETTING_ENCOUNTER_FOLDER,
     SETTING_LAST_SOURCE
 } from "./constants.js";
-import { POWERFUL_FEATURES } from "./rules.js";
+import { BATTLE_POINT_COSTS, DEFAULT_BATTLE_POINT_COST, POWERFUL_FEATURES } from "./rules.js";
 import { LiveManager } from "./live-manager.js";
 import { prepareDocumentCreateData } from "./foundry-compat.js";
 import { adversaryTypeLabel } from "./helpers.js";
@@ -135,17 +135,9 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
      * Calculates the base cost for a given adversary type.
      */
     _getAdversaryCost(type) {
-        if (!type) return 2; // Default Standard
-        const t = type.toLowerCase();
-        
-        if (t === "minion") return "Minion"; // Special handling
-        if (["social", "support"].includes(t)) return 1;
-        if (["horde", "ranged", "skulk", "standard"].includes(t)) return 2;
-        if (t === "leader") return 3;
-        if (t === "bruiser") return 4;
-        if (t === "solo") return 5;
-        
-        return 2; // Default fallback
+        const key = type?.toLowerCase();
+        if (key === "minion") return "Minion"; // Priced per group by the callers
+        return BATTLE_POINT_COSTS[key] ?? DEFAULT_BATTLE_POINT_COST;
     }
 
     /**
@@ -361,21 +353,8 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             if (feats.includes("Relentless")) hasRelentless = true;
 
             // Cost Calculation
-            if (type === "minion") {
-                minionCount++;
-            } else if (["social", "support"].includes(type)) {
-                currentCost += 1;
-            } else if (["horde", "ranged", "skulk", "standard"].includes(type)) {
-                currentCost += 2;
-            } else if (type === "leader") {
-                currentCost += 3;
-            } else if (type === "bruiser") {
-                currentCost += 4;
-            } else if (type === "solo") {
-                currentCost += 5;
-            } else {
-                currentCost += 2;
-            }
+            if (type === "minion") minionCount++;
+            else currentCost += this._getAdversaryCost(type);
 
             if (type === "solo") soloCount++;
             if (unit.hasDamageBoost) hasDamageBoost = true;
