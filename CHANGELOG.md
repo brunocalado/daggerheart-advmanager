@@ -2,6 +2,8 @@
 
 Checked against Daggerheart 2.14.1.
 
+- [Breaking][Changed] Requires Daggerheart 2.14.1.
+- [Fixed] Compendium Statistics opens instantly again instead of warning that its data is stale.
 - [Changed] The All Features compendium has the Daggerheart 2.14.1 version of Pack Alpha, Adaptive Tactics, Force Salvo, Counterspell, Hold Them Down, Nebulous Transformation and Necroplasmic.
 - [Fixed] Importing an adversary in the Live Manager with Copy on no longer leaves a second, unscaled actor.
 - [Fixed] A feature that uses a tag pool, such as Pack Alpha, brings the tag with it when the Live Manager adds it, so its action works.
