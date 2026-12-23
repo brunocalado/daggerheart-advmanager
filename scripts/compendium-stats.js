@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { CompendiumStatsManager } from "./compendium-stats-manager.js";
 import {
@@ -288,7 +296,6 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         // 2. Load Features Index (System Default)
-        // Isso carrega features do módulo "core" se existir
         const featurePack = game.packs.get(ALL_FEATURES_PACK);
         if (featurePack) {
             const index = await featurePack.getIndex({ 
@@ -298,18 +305,16 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         // 3. Load Features from WORLD ITEMS (Imported)
-        // Isso pega tudo que foi importado via AM.ImportFeatures
-        // Filtramos itens que tenham a flag 'importedFrom'
+        // AM.ImportFeatures leaves the importedFrom flag on every item it creates
         const worldFeatures = game.items.filter(i => i.flags?.importedFrom);
         
         const mappedWorldItems = worldFeatures.map(i => ({
             name: i.name,
-            uuid: i.uuid, // IMPORTANTE: Usa o UUID do item no mundo
+            uuid: i.uuid,
             img: i.img,
             flags: i.flags
         }));
 
-        // Adiciona à lista geral de features disponíveis para busca
         this.featureIndex.push(...mappedWorldItems);
     }
 

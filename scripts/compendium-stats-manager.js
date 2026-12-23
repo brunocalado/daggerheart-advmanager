@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import { MODULE_ID, MODULE_PATH, SYSTEM_ADVERSARY_PACK, SETTING_STATS_COMPENDIUMS } from "./constants.js";
 import { findApplicationById } from "./foundry-compat.js";
 import { importFeatures } from "./importer.js";

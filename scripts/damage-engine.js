@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 /**
  * Shared utility functions for adversary stat calculation, damage processing,
  * and tier-scaling logic. Extracted from Manager to decouple business logic

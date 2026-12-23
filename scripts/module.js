@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import "./damage-engine.js";
 import { Manager } from "./manager.js";
 import { LiveManager } from "./live-manager.js";
@@ -183,7 +191,6 @@ Hooks.once("init", () => {
         default: []
     });
 
-    // --- REGISTRO DA CONFIGURAÇÃO DE STATS ---
     game.settings.register(MODULE_ID, SETTING_STATS_COMPENDIUMS, {
         name: "Stats Compendiums",
         scope: "world",

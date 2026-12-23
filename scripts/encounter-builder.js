@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import {
     MODULE_ID,
     MODULE_PATH,
@@ -274,7 +282,6 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             if (features.includes("Momentum") || features.includes("Terrifying")) {
                 synergy.momentum = true;
             }
-            // UPDATED: Check for simple "Relentless" string now
             if (features.includes("Relentless")) synergy.relentless = true;
         });
 
@@ -292,7 +299,6 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             searchQuery: this.searchQuery,
             resultCount: filtered.length,
             
-            // New Encounter Counter
             encounterCount: this.encounterList.length,
             
             // BP Data
@@ -308,7 +314,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             // Synergy Flags
             synergy: synergy,
 
-            // Folder Mode State (NEW)
+            // Folder Mode State
             useAutoFolder: this.useAutoFolder,
             autoFolderTooltip: this.useAutoFolder
                 ? game.i18n.localize("DH_ADVMANAGER.ENCOUNTER.folderMode.auto")
@@ -349,7 +355,6 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             if (feats.includes("Spotlighter")) hasSpotlighter = true;
             if (feats.includes("Momentum")) hasMomentum = true;
             if (feats.includes("Terrifying")) hasTerrifying = true;
-            // UPDATED: Check for simple "Relentless" string
             if (feats.includes("Relentless")) hasRelentless = true;
 
             // Cost Calculation
@@ -475,8 +480,6 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         };
     }
 
-    // ... (rest of the file remains unchanged)
-    
     async _getAllAdversaries() {
         if (this._cachedAdversaries) return this._cachedAdversaries;
         let all = [];
@@ -592,7 +595,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             this.encounterList.forEach(u => totalTier += (u.tier || 1));
             const avgTier = this.encounterList.length > 0 ? Math.round(totalTier / this.encounterList.length) : 1;
 
-            // UPDATED: New Format T{Tier}/BP{Cost} - {Date} {Time}
+            // Format: T{Tier}/BP{Cost} - {Date} {Time}
             baseName = `T${avgTier}/BP${currentBP} - ${dateString} ${timeString}`; 
         }
         
@@ -800,14 +803,12 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         }
     }
 
-    // NEW METHOD: Clear Encounter
     _onClearEncounter(event, target) {
         event.preventDefault();
         this.encounterList = [];
         this.render();
     }
 
-    // NEW ACTION HANDLER: Toggle Auto Folder
     _onToggleAutoFolder(event, target) {
         event.preventDefault();
         this.useAutoFolder = !this.useAutoFolder;

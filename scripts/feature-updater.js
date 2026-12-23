@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import { ADVERSARY_BENCHMARKS } from "./rules.js";
 import { MODULE_ID, MODULE_PATH } from "./constants.js";
 import { adversaryTypeLabel } from "./helpers.js";
@@ -14,7 +22,6 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
         this.selectedItemUuid = null;
         this.selectedItem = null;
         
-        // Estado inicial do formulário
         this.formState = {
             tier: 1,
             type: "Bruiser",
@@ -119,10 +126,8 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
                 return;
             }
 
-            // Ler flags existentes
             const flags = item.flags?.importedFrom || {};
 
-            // Atualizar o estado local
             this.selectedItem = item;
             this.selectedItemUuid = data.uuid;
             
@@ -179,12 +184,11 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
 
             console.log(`Adversary Manager | Updated flags for "${item.name}".`);
             
-            // Atualiza o estado do form com o que foi salvo, para consistência visual
+            // The next drop starts from the values just saved
             this.formState.tier = tier;
             this.formState.type = advType;
             this.formState.customTag = customTag;
 
-            // Limpa o item selecionado para permitir o próximo drop
             this.selectedItem = null;
             this.selectedItemUuid = null;
             this.render();

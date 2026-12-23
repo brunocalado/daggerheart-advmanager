@@ -1,3 +1,11 @@
+/*!
+ * Daggerheart: Adversary Manager
+ * 2025 https://github.com/brunocalado
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 3.
+ */
+
 import { getRollFromRange, getRollFromSignedRange, parseThresholdPair, parseDamageString, processDamageValue, processFeatureUpdate, scaleHordeDamage, calculateHitChance, calculateHitChanceAgainst, updateSingleActor, getActionDamageParts, getMainDamagePart, getDamageDirect, getDamageTypeList, formatDamageValue, buildAttackDamageUpdate, applyDirectDamage } from "./damage-engine.js";
 import { ADVERSARY_BENCHMARKS, ADVERSARY_EXPERIENCES } from "./rules.js";
 import {
@@ -348,7 +356,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
             { value: SYSTEM_ADVERSARY_PACK, label: game.i18n.localize("DH_ADVMANAGER.COMMON.systemCompendium"), selected: this.source === SYSTEM_ADVERSARY_PACK }
         ];
 
-        // --- NEW: Add Template Option (New Adversary) ---
+        // --- Template Option (New Adversary) ---
         const templatePackId = `${MODULE_ID}.templates`;
         const templatePack = game.packs.get(templatePackId);
         if (templatePack) {
@@ -742,7 +750,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
                     selected: t === suggestionTier
                 }));
 
-                // Helper to generate tags (UPDATED)
+                // Helper to generate tags
                 const getTags = (type, flags, isHomebrew) => {
                     let actionTag = "";
                     let actionClass = "";
@@ -775,7 +783,6 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
                 let possibleMatches = [];
 
                 const extraFeaturePacks = game.settings.get(MODULE_ID, SETTING_FEATURE_COMPENDIUMS) || [];
-                // Changed: Removed CUSTOM_FEATURES_PACK from hardcoded list
                 const packsToQuery = [...new Set([ALL_FEATURES_PACK, ...extraFeaturePacks])];
                 const showNewFeatures = game.settings.get(MODULE_ID, SETTING_SUGGEST_FEATURES);
 
