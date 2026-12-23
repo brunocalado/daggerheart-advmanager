@@ -1,3 +1,9 @@
+# Unreleased
+
+Checked against Daggerheart 2.14.1.
+
+- [Changed] The All Features compendium has the Daggerheart 2.14.1 version of Pack Alpha, Adaptive Tactics, Force Salvo, Counterspell, Hold Them Down, Nebulous Transformation and Necroplasmic.
+
 # 0.5.0
 
 Checked against Daggerheart 2.13.0.

@@ -147,10 +147,10 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "compendiumSource": null,
         "coreVersion": "14.364",
         "systemId": "daggerheart",
-        "systemVersion": "2.13.0"
+        "systemVersion": "2.14.1",
+        "compendiumSource": null
       },
       "_key": "!items.effects!zc9ixtEcfsJS0WR3.2PJ338qQ7O8uDiW4"
     }
@@ -173,7 +173,7 @@
   },
   "_stats": {
     "systemId": "daggerheart",
-    "systemVersion": "2.13.0"
+    "systemVersion": "2.14.1"
   },
   "_key": "!items!zc9ixtEcfsJS0WR3"
 }

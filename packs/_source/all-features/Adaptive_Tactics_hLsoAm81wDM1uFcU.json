@@ -11,9 +11,78 @@
     "resource": null,
     "actions": {},
     "granter": null,
-    "actorResources": []
+    "actorResources": [],
+    "pools": [
+      {
+        "tag": "mechanorb"
+      }
+    ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "name": "Adaptive Tactics",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.bonuses.roll.bonus",
+            "type": "add",
+            "value": "@system.tags.mechanorb.pool",
+            "priority": null,
+            "phase": "initial"
+          }
+        ],
+        "duration": {
+          "description": "",
+          "type": ""
+        },
+        "conditionals": [
+          {
+            "type": "actionType",
+            "actionTypes": [
+              "attack"
+            ],
+            "traits": []
+          }
+        ],
+        "rangeDependence": null,
+        "stacking": null,
+        "targetDispositions": []
+      },
+      "_id": "dT1cC4wg86lnapnw",
+      "img": "icons/commodities/tech/levers-colored.webp",
+      "disabled": false,
+      "start": {
+        "time": 0,
+        "combat": null,
+        "combatant": null,
+        "initiative": null,
+        "round": null,
+        "turn": null
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "description": "<p>Pool. When the Mechanorb fails an attack roll, add a token to the Mechanorb Pool. All Mechanorbs in the scene gain a bonus to attack rolls equal to the number of tokens in the Mechanorb Pool. Clear all tokens when any Mechanorb takes Severe damage or is defeated.</p>",
+      "tint": "#ffffff",
+      "transfer": true,
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "daggerheart",
+        "systemVersion": "2.14.1",
+        "compendiumSource": null
+      },
+      "_key": "!items.effects!hLsoAm81wDM1uFcU.dT1cC4wg86lnapnw"
+    }
+  ],
   "folder": "hLSuhAE5WnpIcfMB",
   "sort": 0,
   "ownership": {
@@ -32,7 +101,7 @@
   },
   "_stats": {
     "systemId": "daggerheart",
-    "systemVersion": "2.13.0"
+    "systemVersion": "2.14.1"
   },
   "_key": "!items!hLsoAm81wDM1uFcU"
 }

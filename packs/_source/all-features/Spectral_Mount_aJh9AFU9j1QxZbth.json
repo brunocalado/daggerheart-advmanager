@@ -56,10 +56,10 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "compendiumSource": null,
         "coreVersion": "14.364",
         "systemId": "daggerheart",
-        "systemVersion": "2.13.0"
+        "systemVersion": "2.14.1",
+        "compendiumSource": null
       },
       "_key": "!items.effects!aJh9AFU9j1QxZbth.nQ3wfwRPPNfXx8ba"
     }
@@ -82,7 +82,7 @@
   },
   "_stats": {
     "systemId": "daggerheart",
-    "systemVersion": "2.13.0"
+    "systemVersion": "2.14.1"
   },
   "_key": "!items!aJh9AFU9j1QxZbth"
 }

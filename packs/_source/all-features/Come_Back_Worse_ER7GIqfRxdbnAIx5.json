@@ -180,10 +180,10 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "compendiumSource": null,
         "coreVersion": "14.364",
         "systemId": "daggerheart",
-        "systemVersion": "2.13.0"
+        "systemVersion": "2.14.1",
+        "compendiumSource": null
       },
       "_key": "!items.effects!ER7GIqfRxdbnAIx5.jsSpZ9WaB1NdAhO4"
     },
@@ -254,10 +254,10 @@
       "sort": 0,
       "flags": {},
       "_stats": {
-        "compendiumSource": null,
         "coreVersion": "14.364",
         "systemId": "daggerheart",
-        "systemVersion": "2.13.0"
+        "systemVersion": "2.14.1",
+        "compendiumSource": null
       },
       "_key": "!items.effects!ER7GIqfRxdbnAIx5.iLgfMc5nYu56Cgqa"
     }
@@ -280,7 +280,7 @@
   },
   "_stats": {
     "systemId": "daggerheart",
-    "systemVersion": "2.13.0"
+    "systemVersion": "2.14.1"
   },
   "_key": "!items!ER7GIqfRxdbnAIx5"
 }

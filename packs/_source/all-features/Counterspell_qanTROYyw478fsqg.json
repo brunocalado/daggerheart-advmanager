@@ -58,7 +58,7 @@
         },
         "effects": [],
         "roll": {
-          "type": "reaction",
+          "type": null,
           "trait": null,
           "difficulty": null,
           "bonus": null,
@@ -73,7 +73,7 @@
           "useDefault": false
         },
         "save": {
-          "trait": null,
+          "trait": "agility",
           "difficulty": null,
           "damageMod": "none"
         },
@@ -103,7 +103,7 @@
   },
   "_stats": {
     "systemId": "daggerheart",
-    "systemVersion": "2.13.0"
+    "systemVersion": "2.14.1"
   },
   "_key": "!items!qanTROYyw478fsqg"
 }
