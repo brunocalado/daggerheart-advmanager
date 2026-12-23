@@ -1060,36 +1060,25 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         if (!actor) return;
 
         try {
-            if (actor.compendium || actor.pack) {
+            const isCompendiumActor = Boolean(actor.compendium || actor.pack);
+            if (isCompendiumActor || this.overwriteWorldActor) {
                 const folderName = game.settings.get(MODULE_ID, SETTING_IMPORT_FOLDER) || "Imported Adversaries";
-                let folder = game.folders.find(f => f.name === folderName && f.type === "Actor");
-                if (!folder) {
-                    folder = await Folder.create({ name: folderName, type: "Actor", color: "#430047" });
-                }
+                const folder = game.folders.find(f => f.name === folderName && f.type === "Actor")
+                    ?? await Folder.create({ name: folderName, type: "Actor", color: "#430047" });
 
-                const pack = actor.compendium || game.packs.get(actor.pack);
-                if (pack) {
-                     actor = await game.actors.importFromCompendium(pack, this.selectedActorId, { folder: folder.id });
-                }
-                
-                if (actor) {
+                if (isCompendiumActor) {
+                    // An import is already a new actor. Copying it as well would leave an unscaled
+                    // twin behind.
+                    const pack = actor.compendium || game.packs.get(actor.pack);
+                    actor = await game.actors.importFromCompendium(pack, this.selectedActorId, { folder: folder.id });
                     this.source = "world";
-                    this.selectedActorId = actor.id;
                     await game.settings.set(MODULE_ID, SETTING_LAST_SOURCE, "world");
+                } else {
+                    const actorData = actor.toObject();
+                    delete actorData._id;
+                    actorData.folder = folder.id;
+                    actor = await Actor.implementation.create(actorData);
                 }
-            }
-
-            // If overwrite is OFF and actor is a world actor, duplicate it first
-            if (!actor.compendium && !actor.pack && this.overwriteWorldActor) {
-                const folderName = game.settings.get(MODULE_ID, SETTING_IMPORT_FOLDER) || "Imported Adversaries";
-                let folder = game.folders.find(f => f.name === folderName && f.type === "Actor");
-                if (!folder) {
-                    folder = await Folder.create({ name: folderName, type: "Actor", color: "#430047" });
-                }
-                const actorData = actor.toObject();
-                delete actorData._id;
-                actorData.folder = folder.id;
-                actor = await Actor.implementation.create(actorData);
                 this.selectedActorId = actor.id;
             }
 

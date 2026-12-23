@@ -3,6 +3,7 @@
 Checked against Daggerheart 2.14.1.
 
 - [Changed] The All Features compendium has the Daggerheart 2.14.1 version of Pack Alpha, Adaptive Tactics, Force Salvo, Counterspell, Hold Them Down, Nebulous Transformation and Necroplasmic.
+- [Fixed] Importing an adversary in the Live Manager with Copy on no longer leaves a second, unscaled actor.
 
 # 0.5.0
 
