@@ -1,4 +1,4 @@
-# Unreleased
+# 0.6.0
 
 Checked against Daggerheart 2.14.1.
 
