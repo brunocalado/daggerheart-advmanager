@@ -32,4 +32,5 @@ export const SETTING_STATS_COMPENDIUMS = "statsCompendiums";
 export const SETTING_LAST_SOURCE = "lastSource";
 export const SETTING_LAST_FILTER_TIER = "lastFilterTier";
 export const SETTING_OPEN_SHEET_AFTER_APPLY = "openSheetAfterApply";
-export const SETTING_OVERWRITE_WORLD_ACTOR = "overwriteWorldActor";
+// The stored key keeps its first name, so nobody loses the choice they saved. True means copy.
+export const SETTING_COPY_WORLD_ACTOR = "overwriteWorldActor";

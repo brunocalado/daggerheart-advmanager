@@ -39,7 +39,7 @@
                     <i class="fas fa-bolt"></i> {{localize "DH_ADVMANAGER.LIVE.apply" tier=previewStats.tier name=actorName}}
                 {{/if}}
             </button>
-            <button type="button" data-action="toggleOverwriteActor" class="overwrite-actor-toggle {{#if overwriteWorldActor}}active{{/if}}" title="{{#if overwriteWorldActor}}{{localize "DH_ADVMANAGER.LIVE.copyOn"}}{{else}}{{localize "DH_ADVMANAGER.LIVE.copyOff"}}{{/if}}">
+            <button type="button" data-action="toggleCopyActor" class="copy-actor-toggle {{#if copyWorldActor}}active{{/if}}" title="{{#if copyWorldActor}}{{localize "DH_ADVMANAGER.LIVE.copyOn"}}{{else}}{{localize "DH_ADVMANAGER.LIVE.copyOff"}}{{/if}}">
                 <i class="fas fa-copy"></i> {{localize "DH_ADVMANAGER.LIVE.copy"}}
             </button>
             <button type="button" data-action="toggleOpenSheet" class="open-sheet-toggle {{#if openAfterApply}}active{{/if}}" title="{{localize "DH_ADVMANAGER.LIVE.openAfterApply"}}">

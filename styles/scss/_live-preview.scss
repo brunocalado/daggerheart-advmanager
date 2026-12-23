@@ -472,7 +472,7 @@
         // Force toggle buttons to fill the container height regardless of
         // Foundry's global button height rule, which prevents align-items: stretch.
         .open-sheet-toggle,
-        .overwrite-actor-toggle {
+        .copy-actor-toggle {
             height: auto;
             min-height: 0;
         }
@@ -514,7 +514,7 @@
         }
     }
 
-    .overwrite-actor-toggle {
+    .copy-actor-toggle {
         flex: 0 0 auto;
         padding: 8px 12px;
         display: flex;

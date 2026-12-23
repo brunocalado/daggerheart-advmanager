@@ -13,7 +13,7 @@ import {
     SETTING_LAST_FILTER_TIER,
     SETTING_SUGGEST_FEATURES,
     SETTING_OPEN_SHEET_AFTER_APPLY,
-    SETTING_OVERWRITE_WORLD_ACTOR,
+    SETTING_COPY_WORLD_ACTOR,
     SKULL_IMAGE_PATH
 } from "./constants.js";
 import { CompendiumManager } from "./compendium-manager.js";
@@ -90,7 +90,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         this.openAfterApply = game.settings.get(MODULE_ID, SETTING_OPEN_SHEET_AFTER_APPLY);
 
         /** @type {boolean} Whether to overwrite the world actor in place when applying changes */
-        this.overwriteWorldActor = game.settings.get(MODULE_ID, SETTING_OVERWRITE_WORLD_ACTOR);
+        this.copyWorldActor = game.settings.get(MODULE_ID, SETTING_COPY_WORLD_ACTOR);
     }
 
     /**
@@ -146,7 +146,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
             deleteExperience: LiveManager.prototype._onDeleteExperience,
             rollExperienceName: LiveManager.prototype._onRollExperienceName,
             toggleOpenSheet: LiveManager.prototype._onToggleOpenSheet,
-            toggleOverwriteActor: LiveManager.prototype._onToggleOverwriteActor
+            toggleCopyActor: LiveManager.prototype._onToggleCopyActor
         },
         form: {
             handler: LiveManager.prototype.submitHandler,
@@ -930,7 +930,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
             directOptions,
             previewActorName: previewActorName,
             openAfterApply: this.openAfterApply,
-            overwriteWorldActor: this.overwriteWorldActor
+            copyWorldActor: this.copyWorldActor
         };
     }
 
@@ -1075,7 +1075,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
         try {
             const isCompendiumActor = Boolean(actor.compendium || actor.pack);
-            if (isCompendiumActor || this.overwriteWorldActor) {
+            if (isCompendiumActor || this.copyWorldActor) {
                 const folderName = game.settings.get(MODULE_ID, SETTING_IMPORT_FOLDER) || "Imported Adversaries";
                 const folder = game.folders.find(f => f.name === folderName && f.type === "Actor")
                     ?? await Folder.create({ name: folderName, type: "Actor", color: "#430047" });
@@ -1309,14 +1309,14 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
     }
 
     /**
-     * Toggles whether world actors are overwritten in place or duplicated on apply.
-     * Triggered by the toggleOverwriteActor action button in the footer.
+     * Toggles whether applying to a world actor changes it or a copy of it.
+     * Triggered by the toggleCopyActor action button in the footer.
      * Persists the preference via client-scoped setting.
      */
-    _onToggleOverwriteActor(event, target) {
-        this.overwriteWorldActor = !this.overwriteWorldActor;
-        target.closest(".overwrite-actor-toggle").classList.toggle("active", this.overwriteWorldActor);
-        game.settings.set(MODULE_ID, SETTING_OVERWRITE_WORLD_ACTOR, this.overwriteWorldActor);
+    _onToggleCopyActor(event, target) {
+        this.copyWorldActor = !this.copyWorldActor;
+        target.closest(".copy-actor-toggle").classList.toggle("active", this.copyWorldActor);
+        game.settings.set(MODULE_ID, SETTING_COPY_WORLD_ACTOR, this.copyWorldActor);
     }
 
     _onOverrideChange(event, target) {
