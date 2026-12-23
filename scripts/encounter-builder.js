@@ -577,7 +577,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
     async _executeCreateEncounter(customName = null) {
         if (this.encounterList.length === 0) {
             ui.notifications.warn(game.i18n.localize("DH_ADVMANAGER.ENCOUNTER.notify.empty"));
-            return [];
+            return null;
         }
 
         const featurePackId = CUSTOM_FEATURES_PACK;
@@ -648,7 +648,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         // Iterate and Create Actors
         for (const unit of this.encounterList) {
             try {
-                const originalActor = await fromUuid(unit.uuid);
+                const originalActor = await foundry.utils.fromUuid(unit.uuid);
                 if (!originalActor) {
                     console.warn(`Daggerheart AdvManager | Could not find actor with UUID: ${unit.uuid}`);
                     continue;
@@ -745,10 +745,10 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
 
         try {
             const result = await this._executeCreateEncounter(folderName);
-            if (result && result.actors && result.actors.length > 0) {
-                this.lastCreatedActors = result.actors;
-                ui.notifications.info(game.i18n.localize("DH_ADVMANAGER.ENCOUNTER.notify.created", { folder: result.folderName }));
-            }
+            if (!result?.actors.length) return;
+
+            this.lastCreatedActors = result.actors;
+            ui.notifications.info(game.i18n.localize("DH_ADVMANAGER.ENCOUNTER.notify.created", { folder: result.folderName }));
         } catch (err) {
             console.error(err);
             ui.notifications.error(game.i18n.localize("DH_ADVMANAGER.ENCOUNTER.notify.createFailed"));
@@ -766,7 +766,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
 
         try {
             const result = await this._executeCreateEncounter(folderName);
-            if (!result || !result.actors || result.actors.length === 0) return; 
+            if (!result?.actors.length) return;
             
             const created = result.actors;
             this.lastCreatedActors = created; 
@@ -815,7 +815,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         event.stopPropagation();
         const uuid = target.closest('[data-uuid]').dataset.uuid;
         if (!uuid) return;
-        const actor = await fromUuid(uuid);
+        const actor = await foundry.utils.fromUuid(uuid);
         if (actor) {
             new LiveManager({ actor: actor }).render(true);
         }
@@ -949,7 +949,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
 
     _onToggleModifier(event, target) {
         const key = target.dataset.key;
-        if (key && this.manualModifiers.hasOwnProperty(key)) {
+        if (key in this.manualModifiers) {
             this.manualModifiers[key] = !this.manualModifiers[key];
             this.render();
         }
@@ -969,7 +969,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         if (event.target.closest('button')) return;
         const uuid = target.closest('[data-uuid]').dataset.uuid;
         if (!uuid) return;
-        const actor = await fromUuid(uuid);
+        const actor = await foundry.utils.fromUuid(uuid);
         if (actor && actor.sheet) {
             actor.sheet.render(true);
         }
@@ -982,7 +982,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         const actorData = this._cachedAdversaries.find(a => a.uuid === uuid);
         
         if (actorData) {
-            const actor = await fromUuid(uuid);
+            const actor = await foundry.utils.fromUuid(uuid);
             const specialFeatures = actor ? this._extractSpecialFeatures(actor) : [];
 
             this.encounterList.push({
@@ -1015,7 +1015,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
 
         // Handle Actor drop
         if (data.type === "Actor") {
-            const actor = await fromUuid(data.uuid);
+            const actor = await foundry.utils.fromUuid(data.uuid);
             if (actor) {
                 await this._addActorToEncounter(actor);
             }
@@ -1023,7 +1023,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
 
         // Handle Folder drop
         if (data.type === "Folder") {
-            const folder = await fromUuid(data.uuid);
+            const folder = await foundry.utils.fromUuid(data.uuid);
             if (folder && folder.type === "Actor") {
                 // Get all actors in this folder (including subfolders)
                 const actors = this._getActorsFromFolder(folder);

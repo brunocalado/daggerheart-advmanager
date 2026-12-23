@@ -143,7 +143,7 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
                 const uuid = link.dataset.uuid;
                 
                 if (uuid) {
-                    const doc = await fromUuid(uuid);
+                    const doc = await foundry.utils.fromUuid(uuid);
                     if (doc) return doc.sheet.render(true);
                 }
                 
@@ -179,9 +179,8 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
      * @returns {Promise<Object|null>} The snapshot, or null when it can't be read.
      */
     static async _fetchCoreSnapshot() {
-        const getRoute = foundry.utils?.getRoute ?? (p => p);
         try {
-            const response = await fetch(getRoute(SNAPSHOT_PATH));
+            const response = await fetch(foundry.utils.getRoute(SNAPSHOT_PATH));
             if (!response.ok) {
                 console.warn(`Adversary Manager | No bundled statistics at ${SNAPSHOT_PATH} (${response.status}).`);
                 return null;
@@ -336,11 +335,6 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         return this._formatStatsRows(data, type);
-    }
-
-    // Helper to render a damage value as its formula string
-    _extractFormula(valObj) {
-        return formatDamageValue(valObj);
     }
 
     /**

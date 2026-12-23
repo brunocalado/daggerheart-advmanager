@@ -9,7 +9,6 @@ import { ADVERSARY_BENCHMARKS, PC_BENCHMARKS, ADVERSARY_EXPERIENCES } from "./ru
 import {
     MODULE_ID,
     CUSTOM_FEATURES_PACK,
-    SETTING_CHAT_LOG,
     SETTING_UPDATE_EXP,
     SKULL_IMAGE_PATH
 } from "./constants.js";
@@ -324,13 +323,7 @@ export function calculateNewDamage(currentDie, currentBonus, newTier, currentTie
     } else {
         const options = (damageRolls || []).map(str => parseDamageString(str)).filter(o => o !== null && o.die !== null);
 
-        let chosenOption = options.find(o => o.die === currentDie);
-        if (!chosenOption) {
-            chosenOption = options.find(o => o.die === currentDie);
-        }
-        if (!chosenOption) {
-            chosenOption = options[0];
-        }
+        const chosenOption = options.find(o => o.die === currentDie) ?? options[0];
 
         if (chosenOption) {
             result = { count: chosenOption.count, die: chosenOption.die, bonus: chosenOption.bonus };
@@ -1148,8 +1141,7 @@ export async function updateSingleActor(actor, newTier, overrides = {}) {
         newTier: newTier,
         statsLog: statsLog,
         featureLog: featureLog,
-        structuredFeatures: structuredFeatureChanges,
-        newFeaturesList: newFeatures.toCreate
+        structuredFeatures: structuredFeatureChanges
     };
 }
 

@@ -113,7 +113,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
                 return;
             }
 
-            const item = await fromUuid(data.uuid);
+            const item = await foundry.utils.fromUuid(data.uuid);
             if (!item) {
                 ui.notifications.error(game.i18n.localize("DH_ADVMANAGER.FEATURE_UPDATER.unresolved"));
                 return;
@@ -145,7 +145,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
             return;
         }
 
-        const item = await fromUuid(this.selectedItemUuid);
+        const item = await foundry.utils.fromUuid(this.selectedItemUuid);
         if (!item) {
             ui.notifications.error(game.i18n.localize("DH_ADVMANAGER.FEATURE_UPDATER.itemGone"));
             this.selectedItem = null;

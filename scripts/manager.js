@@ -1,5 +1,4 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-import { ADVERSARY_BENCHMARKS } from "./rules.js";
 import { MODULE_ID, MODULE_PATH, SETTING_CHAT_LOG } from "./constants.js";
 import { updateSingleActor, sendBatchChatLog } from "./damage-engine.js";
 

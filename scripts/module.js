@@ -111,8 +111,7 @@ function manage() {
 
 Hooks.once("init", () => {
     // Pre-load Handlebars partials for template decomposition
-    const loadTemplates = foundry.applications?.handlebars?.loadTemplates || globalThis.loadTemplates;
-    loadTemplates([
+    foundry.applications.handlebars.loadTemplates([
         `${MODULE_PATH}/templates/partials/lm-controls.hbs`,
         `${MODULE_PATH}/templates/partials/lm-current-stats.hbs`,
         `${MODULE_PATH}/templates/partials/lm-preview-stats.hbs`,
@@ -252,10 +251,9 @@ Hooks.on("controlToken", (token, controlled) => {
     }
 });
 
-Hooks.on("renderDaggerheartMenu", (app, html) => {
+Hooks.on("renderDaggerheartMenu", (app, element) => {
     if (!game.user.isGM) return;
 
-    const element = (html instanceof HTMLElement) ? html : html[0];
     if (element.querySelector(".dh-adv-tools")) return;
 
     const createBtn = (text, icon, onClick) => {
@@ -297,10 +295,9 @@ Hooks.on("renderDaggerheartMenu", (app, html) => {
     }
 });
 
-Hooks.on("renderActorDirectory", (app, html) => {
+Hooks.on("renderActorDirectory", (app, element) => {
     if (!game.user.isGM) return;
 
-    const element = (html instanceof HTMLElement) ? html : html[0];
     const actionButtons = element.querySelector(".header-actions");
     
     if (actionButtons) {

@@ -1278,7 +1278,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         event.stopPropagation();
         const uuid = target.dataset.uuid;
         if (!uuid) return;
-        const item = await fromUuid(uuid);
+        const item = await foundry.utils.fromUuid(uuid);
         if (item && item.sheet) {
             item.sheet.render(true);
         } else {
@@ -1496,11 +1496,11 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         const actorData = actor.toObject();
         const typeKey = (actorData.system.type || "standard").toLowerCase();
         
-        if (!ADVERSARY_BENCHMARKS[typeKey]) return { stats: { error: game.i18n.localize("DH_ADVMANAGER.LIVE.error.unknownType") }, features: [], structuredFeatures: [] };
+        if (!ADVERSARY_BENCHMARKS[typeKey]) return { stats: { error: game.i18n.localize("DH_ADVMANAGER.LIVE.error.unknownType") }, structuredFeatures: [] };
         
         const benchmark = ADVERSARY_BENCHMARKS[typeKey].tiers[`tier_${targetTier}`];
 
-        if (!benchmark) return { stats: { error: game.i18n.localize("DH_ADVMANAGER.LIVE.error.noBenchmark") }, features: [], structuredFeatures: [] };
+        if (!benchmark) return { stats: { error: game.i18n.localize("DH_ADVMANAGER.LIVE.error.noBenchmark") }, structuredFeatures: [] };
 
         if (!this._cachedValues) {
             this._cachedValues = {};
@@ -1520,8 +1520,6 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
             if (benchmark.basic_attack_y) this._cachedValues.basic_attack_y = getRollFromRange(benchmark.basic_attack_y);
             if (benchmark.minion_feature_x) this._cachedValues.minion_feature_x = getRollFromRange(benchmark.minion_feature_x);
-            if (benchmark.halved_damage_x && Array.isArray(benchmark.halved_damage_x) && benchmark.halved_damage_x.length > 0 && benchmark.halved_damage_x[0].includes("-")) {
-            }
         }
 
         const frozenBenchmark = foundry.utils.deepClone(benchmark);
@@ -1772,7 +1770,6 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         
         return { 
             stats: sim, 
-            features: featureLog, 
             structuredFeatures: structuredFeatures,
             newFeatures: [] 
         };

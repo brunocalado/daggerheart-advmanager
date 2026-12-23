@@ -1,5 +1,6 @@
 import { MODULE_ID, MODULE_PATH, SYSTEM_ADVERSARY_PACK, SETTING_STATS_COMPENDIUMS } from "./constants.js";
 import { findApplicationById } from "./foundry-compat.js";
+import { importFeatures } from "./importer.js";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
@@ -104,12 +105,7 @@ export class CompendiumStatsManager extends HandlebarsApplicationMixin(Applicati
                         ? customFolderInput.trim() 
                         : `Imported from ${defaultLabel}`;
                     
-                    // Execute import using the exposed global function
-                    if (globalThis.AM && globalThis.AM.ImportFeatures) {
-                        await globalThis.AM.ImportFeatures(packId, finalFolder, finalTag);
-                    } else {
-                        console.error("Daggerheart Manager | AM.ImportFeatures not available.");
-                    }
+                    await importFeatures(packId, finalFolder, finalTag);
                 }
             }
         }
