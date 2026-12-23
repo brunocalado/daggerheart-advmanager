@@ -1082,9 +1082,10 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
                 if (isCompendiumActor) {
                     // An import is already a new actor. Copying it as well would leave an unscaled
-                    // twin behind.
+                    // twin behind. Without keepId: false, Foundry reuses the compendium id and
+                    // silently replaces the actor from an earlier import of the same adversary.
                     const pack = actor.compendium || game.packs.get(actor.pack);
-                    actor = await game.actors.importFromCompendium(pack, this.selectedActorId, { folder: folder.id });
+                    actor = await game.actors.importFromCompendium(pack, this.selectedActorId, { folder: folder.id }, { keepId: false });
                     this.source = "world";
                     await game.settings.set(MODULE_ID, SETTING_LAST_SOURCE, "world");
                 } else {
