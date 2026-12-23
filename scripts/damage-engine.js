@@ -961,7 +961,7 @@ export async function updateSingleActor(actor, newTier, overrides = {}) {
 
         for (const [key, exp] of Object.entries(currentExperiences)) {
             if (expOverrides[key] && expOverrides[key].deleted) {
-                updateData[`system.experiences.-=${key}`] = null;
+                updateData[`system.experiences.${key}`] = new foundry.data.operators.ForcedDeletion();
             } else {
                 keysToKeep.push(key);
                 const override = expOverrides[key];
