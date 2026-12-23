@@ -1,5 +1,5 @@
 import { ADVERSARY_BENCHMARKS } from "./rules.js";
-import { MODULE_ID } from "./constants.js";
+import { MODULE_ID, MODULE_PATH } from "./constants.js";
 import { adversaryTypeLabel } from "./helpers.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -42,7 +42,7 @@ export class FeatureUpdater extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/feature-updater.hbs"
+            template: `${MODULE_PATH}/templates/feature-updater.hbs`
         }
     };
 

@@ -1,5 +1,12 @@
-import { MODULE_ID } from "./constants.js";
-import { SETTING_EXTRA_COMPENDIUMS, SETTING_ENCOUNTER_FOLDER, SETTING_LAST_SOURCE } from "./module.js";
+import {
+    MODULE_ID,
+    MODULE_PATH,
+    SYSTEM_ADVERSARY_PACK,
+    CUSTOM_FEATURES_PACK,
+    SETTING_EXTRA_COMPENDIUMS,
+    SETTING_ENCOUNTER_FOLDER,
+    SETTING_LAST_SOURCE
+} from "./constants.js";
 import { POWERFUL_FEATURES } from "./rules.js";
 import { LiveManager } from "./live-manager.js";
 import { prepareDocumentCreateData } from "./foundry-compat.js";
@@ -119,7 +126,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/encounter-builder.hbs",
+            template: `${MODULE_PATH}/templates/encounter-builder.hbs`,
             scrollable: [".eb-results-list", ".eb-encounter-list"]
         }
     };
@@ -146,7 +153,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
      */
     _resolveImage(img) {
         const DEFAULT_ICON = "systems/daggerheart/assets/icons/documents/actors/dragon-head.svg";
-        const REPLACEMENT_ICON = "modules/daggerheart-advmanager/assets/images/skull-mini.webp";
+        const REPLACEMENT_ICON = `${MODULE_PATH}/assets/images/skull-mini.webp`;
         
         if (img === DEFAULT_ICON) {
             return REPLACEMENT_ICON;
@@ -162,7 +169,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         const sourceOptions = [
             { value: "all", label: game.i18n.localize("DH_ADVMANAGER.COMMON.allSources"), selected: this.filterSource === "all" },
             { value: "world", label: game.i18n.localize("DH_ADVMANAGER.ENCOUNTER.source.world"), selected: this.filterSource === "world" },
-            { value: "daggerheart.adversaries", label: game.i18n.localize("DH_ADVMANAGER.COMMON.systemCompendium"), selected: this.filterSource === "daggerheart.adversaries" }
+            { value: SYSTEM_ADVERSARY_PACK, label: game.i18n.localize("DH_ADVMANAGER.COMMON.systemCompendium"), selected: this.filterSource === SYSTEM_ADVERSARY_PACK }
         ];
 
         extraPacks.forEach(packId => {
@@ -497,10 +504,10 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
         const worldActors = game.actors.filter(a => a.type === "adversary").map(a => this._formatActorData(a));
         all.push(...worldActors);
 
-        const systemPack = game.packs.get("daggerheart.adversaries");
+        const systemPack = game.packs.get(SYSTEM_ADVERSARY_PACK);
         if (systemPack) {
             const index = await systemPack.getIndex({ fields: ["system.tier", "system.type", "img"] });
-            all.push(...index.filter(i => i.type === "adversary").map(i => this._formatIndexData(i, "daggerheart.adversaries")));
+            all.push(...index.filter(i => i.type === "adversary").map(i => this._formatIndexData(i, SYSTEM_ADVERSARY_PACK)));
         }
 
         const extraPacks = game.settings.get(MODULE_ID, SETTING_EXTRA_COMPENDIUMS) || [];
@@ -573,7 +580,7 @@ export class EncounterBuilder extends HandlebarsApplicationMixin(ApplicationV2) 
             return [];
         }
 
-        const featurePackId = "daggerheart-advmanager.custom-features";
+        const featurePackId = CUSTOM_FEATURES_PACK;
         const featurePack = game.packs.get(featurePackId);
         let featureIndex = null;
         if (featurePack) {

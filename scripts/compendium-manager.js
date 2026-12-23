@@ -1,6 +1,11 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-import { MODULE_ID } from "./constants.js";
-import { SETTING_EXTRA_COMPENDIUMS, SETTING_FEATURE_COMPENDIUMS } from "./module.js";
+import {
+    MODULE_ID,
+    MODULE_PATH,
+    SYSTEM_ADVERSARY_PACK,
+    SETTING_EXTRA_COMPENDIUMS,
+    SETTING_FEATURE_COMPENDIUMS
+} from "./constants.js";
 
 /**
  * Application to select which Actor and Item Compendiums should be available.
@@ -27,7 +32,7 @@ export class CompendiumManager extends HandlebarsApplicationMixin(ApplicationV2)
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/compendium-manager.hbs",
+            template: `${MODULE_PATH}/templates/compendium-manager.hbs`,
             scrollable: [".compendium-list"]
         }
     };
@@ -39,7 +44,7 @@ export class CompendiumManager extends HandlebarsApplicationMixin(ApplicationV2)
 
         // 2. Fetch Compendiums
         // Actors (excluding the system default one if desired, or keep it)
-        const actorPacks = game.packs.filter(p => p.documentName === "Actor" && p.metadata.id !== "daggerheart.adversaries");
+        const actorPacks = game.packs.filter(p => p.documentName === "Actor" && p.metadata.id !== SYSTEM_ADVERSARY_PACK);
         
         // Items (Features)
         const itemPacks = game.packs.filter(p => p.documentName === "Item");

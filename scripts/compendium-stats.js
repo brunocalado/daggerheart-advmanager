@@ -1,11 +1,15 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { CompendiumStatsManager } from "./compendium-stats-manager.js";
-import { MODULE_ID } from "./constants.js";
-import { SETTING_STATS_COMPENDIUMS } from "./module.js";
+import {
+    MODULE_ID,
+    MODULE_PATH,
+    SYSTEM_ADVERSARY_PACK,
+    ALL_FEATURES_PACK,
+    SETTING_STATS_COMPENDIUMS
+} from "./constants.js";
 import { getActionDamageParts, formatDamageValue } from "./damage-engine.js";
 import { adversaryTypeLabel } from "./helpers.js";
 
-const SYSTEM_ADVERSARY_PACK = "daggerheart.adversaries";
 const SNAPSHOT_PATH = `modules/${MODULE_ID}/data/compendium-stats-core.json`;
 // The tag is stored in data/compendium-stats-core.json, so it stays an English code; the
 // display text comes from FEATURE_FORM_LABELS at render time.
@@ -67,7 +71,7 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/compendium-stats.hbs",
+            template: `${MODULE_PATH}/templates/compendium-stats.hbs`,
             scrollable: [".stats-table-container"]
         }
     };
@@ -286,7 +290,7 @@ export class CompendiumStats extends HandlebarsApplicationMixin(ApplicationV2) {
 
         // 2. Load Features Index (System Default)
         // Isso carrega features do módulo "core" se existir
-        const featurePack = game.packs.get("daggerheart-advmanager.all-features");
+        const featurePack = game.packs.get(ALL_FEATURES_PACK);
         if (featurePack) {
             const index = await featurePack.getIndex({ 
                 fields: ["flags.importedFrom.adversary", "flags.importedFrom.tier", "flags.importedFrom.type"] 

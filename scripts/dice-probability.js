@@ -1,6 +1,5 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-import { MODULE_ID } from "./constants.js";
-import { SKULL_IMAGE_PATH } from "./module.js";
+import { MODULE_ID, MODULE_PATH, SKULL_IMAGE_PATH } from "./constants.js";
 
 /** Display keys for rollType values: 1 advantage, 0 normal, -1 disadvantage. */
 const ROLL_TYPE_LABELS = {
@@ -103,7 +102,7 @@ export class DiceProbability extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/dice-probability.hbs"
+            template: `${MODULE_PATH}/templates/dice-probability.hbs`
         }
     };
 

@@ -1,5 +1,4 @@
-import { MODULE_ID } from "./constants.js";
-import { SETTING_STATS_COMPENDIUMS } from "./module.js";
+import { MODULE_ID, MODULE_PATH, SYSTEM_ADVERSARY_PACK, SETTING_STATS_COMPENDIUMS } from "./constants.js";
 import { findApplicationById } from "./foundry-compat.js";
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -29,7 +28,7 @@ export class CompendiumStatsManager extends HandlebarsApplicationMixin(Applicati
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/compendium-stats-manager.hbs",
+            template: `${MODULE_PATH}/templates/compendium-stats-manager.hbs`,
             scrollable: [".compendium-list"]
         }
     };
@@ -37,7 +36,7 @@ export class CompendiumStatsManager extends HandlebarsApplicationMixin(Applicati
     async _prepareContext(_options) {
         const savedActors = game.settings.get(MODULE_ID, SETTING_STATS_COMPENDIUMS) || [];
         // Filter for Actor packs, excluding the system default
-        const actorPacks = game.packs.filter(p => p.documentName === "Actor" && p.metadata.id !== "daggerheart.adversaries");
+        const actorPacks = game.packs.filter(p => p.documentName === "Actor" && p.metadata.id !== SYSTEM_ADVERSARY_PACK);
 
         const actorList = actorPacks.map(p => ({
             id: p.metadata.id,

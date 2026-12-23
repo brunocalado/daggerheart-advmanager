@@ -8,30 +8,22 @@ import { DiceProbability } from "./dice-probability.js";
 import { EncounterBuilder } from "./encounter-builder.js";
 import { FeatureUpdater } from "./feature-updater.js";
 import { importFeatures } from "./importer.js";
-
-// --- Settings Constants ---
-// MODULE_ID lives in the dependency-free constants.js leaf to avoid a circular
-// import (module.js imports the Application classes, which need MODULE_ID at
-// static-init time). Imported locally so this file can use it at runtime, and
-// re-exported so existing importers of `MODULE_ID` from "./module.js" keep working.
-import { MODULE_ID } from "./constants.js";
-export { MODULE_ID };
-export const SETTING_CHAT_LOG = "enableChatLog";
-export const SETTING_UPDATE_EXP = "autoUpdateExperiences";
-// Setting key kept as-is so worlds don't lose the value they already saved.
-export const SETTING_SUGGEST_FEATURES = "enableFeatureSuggestions";
-export const SETTING_IMPORT_FOLDER = "importFolderName";
-export const SETTING_ENCOUNTER_FOLDER = "encounterFolderName";
-export const SETTING_EXTRA_COMPENDIUMS = "extraCompendiums";
-export const SETTING_FEATURE_COMPENDIUMS = "featureCompendiums";
-export const SETTING_STATS_COMPENDIUMS = "statsCompendiums";
-export const SKULL_IMAGE_PATH = "modules/daggerheart-advmanager/assets/images/skull.webp";
-
-// Settings for Persistence (Client Side - Per User)
-export const SETTING_LAST_SOURCE = "lastSource";
-export const SETTING_LAST_FILTER_TIER = "lastFilterTier";
-export const SETTING_OPEN_SHEET_AFTER_APPLY = "openSheetAfterApply";
-export const SETTING_OVERWRITE_WORLD_ACTOR = "overwriteWorldActor";
+import {
+    MODULE_ID,
+    MODULE_PATH,
+    SETTING_CHAT_LOG,
+    SETTING_UPDATE_EXP,
+    SETTING_SUGGEST_FEATURES,
+    SETTING_IMPORT_FOLDER,
+    SETTING_ENCOUNTER_FOLDER,
+    SETTING_EXTRA_COMPENDIUMS,
+    SETTING_FEATURE_COMPENDIUMS,
+    SETTING_STATS_COMPENDIUMS,
+    SETTING_LAST_SOURCE,
+    SETTING_LAST_FILTER_TIER,
+    SETTING_OPEN_SHEET_AFTER_APPLY,
+    SETTING_OVERWRITE_WORLD_ACTOR
+} from "./constants.js";
 
 // --- Main Logic ---
 
@@ -121,12 +113,12 @@ Hooks.once("init", () => {
     // Pre-load Handlebars partials for template decomposition
     const loadTemplates = foundry.applications?.handlebars?.loadTemplates || globalThis.loadTemplates;
     loadTemplates([
-        "modules/daggerheart-advmanager/templates/partials/lm-controls.hbs",
-        "modules/daggerheart-advmanager/templates/partials/lm-current-stats.hbs",
-        "modules/daggerheart-advmanager/templates/partials/lm-preview-stats.hbs",
-        "modules/daggerheart-advmanager/templates/partials/lm-feature-changes.hbs",
-        "modules/daggerheart-advmanager/templates/partials/lm-new-features.hbs",
-        "modules/daggerheart-advmanager/templates/partials/dp-roll-type.hbs"
+        `${MODULE_PATH}/templates/partials/lm-controls.hbs`,
+        `${MODULE_PATH}/templates/partials/lm-current-stats.hbs`,
+        `${MODULE_PATH}/templates/partials/lm-preview-stats.hbs`,
+        `${MODULE_PATH}/templates/partials/lm-feature-changes.hbs`,
+        `${MODULE_PATH}/templates/partials/lm-new-features.hbs`,
+        `${MODULE_PATH}/templates/partials/dp-roll-type.hbs`
     ]);
 
     game.settings.register(MODULE_ID, SETTING_CHAT_LOG, {

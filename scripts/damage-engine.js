@@ -6,8 +6,13 @@
  * Used by: Manager (batch update), LiveManager (preview + apply), EncounterBuilder.
  */
 import { ADVERSARY_BENCHMARKS, PC_BENCHMARKS, ADVERSARY_EXPERIENCES } from "./rules.js";
-import { MODULE_ID } from "./constants.js";
-import { SETTING_CHAT_LOG, SETTING_UPDATE_EXP, SKULL_IMAGE_PATH } from "./module.js";
+import {
+    MODULE_ID,
+    CUSTOM_FEATURES_PACK,
+    SETTING_CHAT_LOG,
+    SETTING_UPDATE_EXP,
+    SKULL_IMAGE_PATH
+} from "./constants.js";
 import { prepareDocumentCreateData, getCompendiumSource } from "./foundry-compat.js";
 
 // An adversary has one Relentless, so adding any form replaces the one it has. "(X)" is a real
@@ -1065,7 +1070,7 @@ export async function updateSingleActor(actor, newTier, overrides = {}) {
     }
 
     // 5. Update Features (Items)
-    const customPack = game.packs.get("daggerheart-advmanager.custom-features");
+    const customPack = game.packs.get(CUSTOM_FEATURES_PACK);
     let cleanMinion = null;
     let minionUuid = null;
 

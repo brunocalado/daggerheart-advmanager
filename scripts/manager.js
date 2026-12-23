@@ -1,7 +1,6 @@
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 import { ADVERSARY_BENCHMARKS } from "./rules.js";
-import { MODULE_ID } from "./constants.js";
-import { SETTING_CHAT_LOG } from "./module.js";
+import { MODULE_ID, MODULE_PATH, SETTING_CHAT_LOG } from "./constants.js";
 import { updateSingleActor, sendBatchChatLog } from "./damage-engine.js";
 
 /**
@@ -43,7 +42,7 @@ export class Manager extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/manager.hbs"
+            template: `${MODULE_PATH}/templates/manager.hbs`
         }
     };
 

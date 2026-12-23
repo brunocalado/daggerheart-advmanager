@@ -1,7 +1,21 @@
 import { getRollFromRange, getRollFromSignedRange, parseThresholdPair, parseDamageString, processDamageValue, processFeatureUpdate, scaleHordeDamage, calculateHitChance, calculateHitChanceAgainst, updateSingleActor, getActionDamageParts, getMainDamagePart, getDamageDirect, getDamageTypeList, formatDamageValue, buildAttackDamageUpdate, applyDirectDamage } from "./damage-engine.js";
 import { ADVERSARY_BENCHMARKS, ADVERSARY_EXPERIENCES } from "./rules.js";
-import { MODULE_ID } from "./constants.js";
-import { SETTING_IMPORT_FOLDER, SETTING_EXTRA_COMPENDIUMS, SETTING_FEATURE_COMPENDIUMS, SETTING_LAST_SOURCE, SETTING_LAST_FILTER_TIER, SETTING_SUGGEST_FEATURES, SETTING_OPEN_SHEET_AFTER_APPLY, SETTING_OVERWRITE_WORLD_ACTOR, SKULL_IMAGE_PATH } from "./module.js";
+import {
+    MODULE_ID,
+    MODULE_PATH,
+    SYSTEM_ADVERSARY_PACK,
+    ALL_FEATURES_PACK,
+    CUSTOM_FEATURES_PACK,
+    SETTING_IMPORT_FOLDER,
+    SETTING_EXTRA_COMPENDIUMS,
+    SETTING_FEATURE_COMPENDIUMS,
+    SETTING_LAST_SOURCE,
+    SETTING_LAST_FILTER_TIER,
+    SETTING_SUGGEST_FEATURES,
+    SETTING_OPEN_SHEET_AFTER_APPLY,
+    SETTING_OVERWRITE_WORLD_ACTOR,
+    SKULL_IMAGE_PATH
+} from "./constants.js";
 import { CompendiumManager } from "./compendium-manager.js";
 import { CompendiumStats } from "./compendium-stats.js";
 import { DiceProbability } from "./dice-probability.js"; 
@@ -142,7 +156,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
 
     static PARTS = {
         form: {
-            template: "modules/daggerheart-advmanager/templates/live-manager.hbs",
+            template: `${MODULE_PATH}/templates/live-manager.hbs`,
             scrollable: [".preview-body"]
         }
     };
@@ -167,7 +181,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
              if (worldActor) return worldActor;
 
              // 2. System Pack
-             const sysPack = game.packs.get("daggerheart.adversaries");
+             const sysPack = game.packs.get(SYSTEM_ADVERSARY_PACK);
              if (sysPack) {
                  try {
                      const doc = await sysPack.getDocument(actorId);
@@ -190,12 +204,12 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         // Specific Compendiums
-        if (this.source === "daggerheart.adversaries") {
-            const pack = game.packs.get("daggerheart.adversaries");
+        if (this.source === SYSTEM_ADVERSARY_PACK) {
+            const pack = game.packs.get(SYSTEM_ADVERSARY_PACK);
             if (pack) return await pack.getDocument(actorId);
         }
 
-        if (this.source !== "world" && this.source !== "daggerheart.adversaries") {
+        if (this.source !== "world" && this.source !== SYSTEM_ADVERSARY_PACK) {
             const pack = game.packs.get(this.source);
             if (pack) return await pack.getDocument(actorId);
         }
@@ -213,7 +227,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         // --- SPECIAL HANDLING FOR MINION (X) ---
         const minionMatch = name.match(/^Minion\s*\((\d+)\)$/i);
         if (minionMatch) {
-            const customPack = game.packs.get("daggerheart-advmanager.custom-features");
+            const customPack = game.packs.get(CUSTOM_FEATURES_PACK);
             if (customPack) {
                 // We need featureForm and flags for consistent data return
                 const index = await customPack.getIndex({ fields: ["system.featureForm", "system.description", "flags.importedFrom"] });
@@ -238,7 +252,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         const extraFeaturePacks = game.settings.get(MODULE_ID, SETTING_FEATURE_COMPENDIUMS) || [];
         
         const packIds = [
-            "daggerheart-advmanager.all-features", 
+            ALL_FEATURES_PACK, 
             ...extraFeaturePacks
         ];
         
@@ -331,11 +345,11 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         const sourceOptions = [
             { value: "all", label: game.i18n.localize("DH_ADVMANAGER.COMMON.allSources"), selected: this.source === "all" },
             { value: "world", label: game.i18n.localize("DH_ADVMANAGER.LIVE.source.world"), selected: this.source === "world" },
-            { value: "daggerheart.adversaries", label: game.i18n.localize("DH_ADVMANAGER.COMMON.systemCompendium"), selected: this.source === "daggerheart.adversaries" }
+            { value: SYSTEM_ADVERSARY_PACK, label: game.i18n.localize("DH_ADVMANAGER.COMMON.systemCompendium"), selected: this.source === SYSTEM_ADVERSARY_PACK }
         ];
 
         // --- NEW: Add Template Option (New Adversary) ---
-        const templatePackId = "daggerheart-advmanager.templates";
+        const templatePackId = `${MODULE_ID}.templates`;
         const templatePack = game.packs.get(templatePackId);
         if (templatePack) {
             sourceOptions.push({
@@ -346,7 +360,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
         }
 
         const extraCompendiums = game.settings.get(MODULE_ID, SETTING_EXTRA_COMPENDIUMS) || [];
-        let currentSourceIsValid = (this.source === "world" || this.source === "daggerheart.adversaries" || this.source === "all");
+        let currentSourceIsValid = (this.source === "world" || this.source === SYSTEM_ADVERSARY_PACK || this.source === "all");
 
         // Validate Template Source
         if (this.source === templatePackId && templatePack) {
@@ -411,7 +425,7 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
             rawAdversaries.push(...worldAdvs);
 
             // 2. System Compendium
-            const sysPack = game.packs.get("daggerheart.adversaries");
+            const sysPack = game.packs.get(SYSTEM_ADVERSARY_PACK);
             if (sysPack) {
                 const index = await sysPack.getIndex({ fields: ["system.tier", "system.type", "type"] });
                 const sysAdvs = index
@@ -761,8 +775,8 @@ export class LiveManager extends HandlebarsApplicationMixin(ApplicationV2) {
                 let possibleMatches = [];
 
                 const extraFeaturePacks = game.settings.get(MODULE_ID, SETTING_FEATURE_COMPENDIUMS) || [];
-                // Changed: Removed "daggerheart-advmanager.custom-features" from hardcoded list
-                const packsToQuery = [...new Set(["daggerheart-advmanager.all-features", ...extraFeaturePacks])];
+                // Changed: Removed CUSTOM_FEATURES_PACK from hardcoded list
+                const packsToQuery = [...new Set([ALL_FEATURES_PACK, ...extraFeaturePacks])];
                 const showNewFeatures = game.settings.get(MODULE_ID, SETTING_SUGGEST_FEATURES);
 
                 if (showNewFeatures) {
