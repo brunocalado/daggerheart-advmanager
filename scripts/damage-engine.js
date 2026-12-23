@@ -434,6 +434,24 @@ export function processDamageValue(val, newTier, currentTier, damageRolls) {
 }
 
 /**
+ * Writes a parsed formula into a damage value. A flat number goes through `custom`, because the die
+ * field is required.
+ * @param {Object} value - The `value` of a damage part, changed in place.
+ * @param {{count: number, die: string|null, bonus: number}} parsed - Result of parseDamageString.
+ */
+function writeDamageFormula(value, parsed) {
+    value.flatMultiplier = parsed.count;
+    if (parsed.die === null) {
+        value.custom = { ...value.custom, enabled: true, formula: String(parsed.count) };
+        value.bonus = null;
+    } else {
+        value.dice = parsed.die;
+        value.bonus = parsed.bonus;
+        if (value.custom) value.custom.enabled = false;
+    }
+}
+
+/**
  * Iterates all damage parts of an attack, applying auto-scaling or forced overrides.
  * Handles the Minion flat-damage path; Horde halved damage is scaled by scaleHordeDamage().
  * @param {Array|Object} parts - Damage part objects as an array or keyed object.
@@ -458,18 +476,7 @@ export function updateDamageParts(parts, newTier, currentTier, benchmark, forceF
             if (part) {
                 let oldFormula = formatDamageValue(part.value);
 
-                if (parsed.die === null) {
-                    if (!part.value.custom) part.value.custom = {};
-                    part.value.custom.enabled = true;
-                    part.value.custom.formula = `${parsed.count}`;
-                    part.value.flatMultiplier = parsed.count;
-                    part.value.bonus = null;
-                } else {
-                    part.value.flatMultiplier = parsed.count;
-                    part.value.dice = parsed.die;
-                    part.value.bonus = parsed.bonus;
-                    if (part.value.custom) part.value.custom.enabled = false;
-                }
+                writeDamageFormula(part.value, parsed);
 
                 hasChanges = true;
                 changes.push({ from: oldFormula, to: forceFormula, isCustom: false, labelSuffix: "" });
@@ -523,18 +530,7 @@ export function updateDamageParts(parts, newTier, currentTier, benchmark, forceF
                 const parsed = parseDamageString(overrideVal);
                 if (parsed) {
                     let oldFormula = currentPartFormula;
-                    if (parsed.die === null) {
-                        if (!part.value.custom) part.value.custom = {};
-                        part.value.custom.enabled = true;
-                        part.value.custom.formula = `${parsed.count}`;
-                        part.value.flatMultiplier = parsed.count;
-                        part.value.bonus = null;
-                    } else {
-                        part.value.flatMultiplier = parsed.count;
-                        part.value.dice = parsed.die;
-                        part.value.bonus = parsed.bonus;
-                        if (part.value.custom) part.value.custom.enabled = false;
-                    }
+                    writeDamageFormula(part.value, parsed);
                     hasChanges = true;
                     changes.push({ from: oldFormula, to: overrideVal, isCustom: false, labelSuffix: "" });
                 }
@@ -924,53 +920,26 @@ export async function updateSingleActor(actor, newTier, overrides = {}) {
     const sheetDamagePartList = getActionDamageParts(sheetDamage);
 
     if (sheetDamagePartList.length > 0) {
-        if (overrides.damageFormula && sheetDamagePartList.length > 0) {
-            const parsed = parseDamageString(overrides.damageFormula);
-            if (parsed) {
-                const part = sheetDamagePartList[0];
-                if (part.value) {
-                    if (parsed.die === null) {
-                        part.value.flatMultiplier = parsed.count;
-                        part.value.bonus = null;
-                    } else {
-                        part.value.flatMultiplier = parsed.count;
-                        part.value.dice = parsed.die;
-                        part.value.bonus = parsed.bonus;
-                    }
-                    Object.assign(updateData, buildAttackDamageUpdate(sheetDamage));
-                    statsLog.push(`<strong>${game.i18n.localize("DH_ADVMANAGER.CHAT.sheetDamageManual")}</strong> ${overrides.damageFormula}`);
-                }
-            }
+        const manual = overrides.damageFormula ? parseDamageString(overrides.damageFormula) : null;
+        const mainValue = sheetDamagePartList[0].value;
+        const isManual = Boolean(manual && mainValue);
+
+        if (isManual) {
+            writeDamageFormula(mainValue, manual);
+            mainValue.multiplier = "flat"; // The formula counts its own dice
+            statsLog.push(`<strong>${game.i18n.localize("DH_ADVMANAGER.CHAT.sheetDamageManual")}</strong> ${overrides.damageFormula}`);
         }
 
-        const result = updateDamageParts(sheetDamagePartList, newTier, currentTier, benchmark);
+        // The other parts still scale; the main one is already what the GM typed.
+        const scaledParts = isManual ? sheetDamagePartList.slice(1) : sheetDamagePartList;
+        const result = updateDamageParts(scaledParts, newTier, currentTier, benchmark);
         if (result.hasChanges) {
-            Object.assign(updateData, buildAttackDamageUpdate(sheetDamage));
             result.changes.forEach(c => {
                 statsLog.push(`<strong>${game.i18n.localize("DH_ADVMANAGER.CHAT.sheetDamage")}</strong> ${c.from} -> ${c.to}`);
             });
         }
 
-        // Apply Manual Overrides again to be safe
-        if (overrides.damageFormula && sheetDamagePartList.length > 0) {
-            const parsed = parseDamageString(overrides.damageFormula);
-            if (parsed && sheetDamagePartList[0].value) {
-                 const part = sheetDamagePartList[0];
-                 if (parsed.die === null) {
-                    part.value.flatMultiplier = parsed.count;
-                    part.value.bonus = null;
-                    if (!part.value.custom) part.value.custom = {};
-                    part.value.custom.enabled = true;
-                    part.value.custom.formula = String(parsed.count);
-                 } else {
-                    part.value.flatMultiplier = parsed.count;
-                    part.value.dice = parsed.die;
-                    part.value.bonus = parsed.bonus;
-                    if (part.value.custom) part.value.custom.enabled = false;
-                 }
-                 Object.assign(updateData, buildAttackDamageUpdate(sheetDamage));
-            }
-        }
+        if (isManual || result.hasChanges) Object.assign(updateData, buildAttackDamageUpdate(sheetDamage));
     }
 
     const hordeDamage = actorData.system.typeData?.hordeDamage;
